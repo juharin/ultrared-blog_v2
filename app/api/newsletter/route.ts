@@ -1,9 +1,10 @@
-import { NewsletterAPI } from 'pliny/newsletter'
-import siteMetadata from '@/data/siteMetadata'
+// Temporary stub — newsletter API will be rebuilt or removed in Phase 2.
+import { NextResponse } from 'next/server'
 
-const handler = NewsletterAPI({
-  // @ts-ignore
-  provider: siteMetadata.newsletter.provider,
-})
+export async function GET() {
+  return NextResponse.json({ message: 'Newsletter API not yet configured' })
+}
 
-export { handler as GET, handler as POST }
+export async function POST() {
+  return NextResponse.json({ message: 'Newsletter API not yet configured' })
+}

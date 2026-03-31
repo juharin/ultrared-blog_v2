@@ -1,9 +1,6 @@
 import 'css/tailwind.css'
-import 'pliny/search/algolia.css'
 
 import { Space_Grotesk } from 'next/font/google'
-import { Analytics, AnalyticsConfig } from 'pliny/analytics'
-import { SearchProvider, SearchConfig } from 'pliny/search'
 import Header from '@/components/Header'
 import SectionContainer from '@/components/SectionContainer'
 import Footer from '@/components/Footer'
@@ -75,15 +72,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <link rel="alternate" type="application/rss+xml" href="/feed.xml" />
       <body className="bg-white text-black antialiased dark:bg-gray-950 dark:text-white">
         <ThemeProviders>
-          <Analytics analyticsConfig={siteMetadata.analytics as AnalyticsConfig} />
           <SectionContainer>
             <div className="flex h-screen flex-col justify-between font-sans">
-              <SearchProvider searchConfig={siteMetadata.search as SearchConfig}>
-                <Header />
-                <main className="mb-auto max-w-6xl px-10 sm:max-w-5xl sm:px-10 xl:max-w-6xl">
-                  {children}
-                </main>
-              </SearchProvider>
+              <Header />
+              <main className="mb-auto max-w-6xl px-10 sm:max-w-5xl sm:px-10 xl:max-w-6xl">
+                {children}
+              </main>
               <Footer />
             </div>
           </SectionContainer>

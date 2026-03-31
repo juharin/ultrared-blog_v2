@@ -2,7 +2,7 @@ import Link from '@/components/Link'
 import Image from '@/components/Image'
 import Tag from '@/components/Tag'
 import siteMetadata from '@/data/siteMetadata'
-import { formatDate } from 'pliny/utils/formatDate'
+import { formatDate } from '@/lib/pliny-stub'
 
 const MAX_DISPLAY = 5
 
