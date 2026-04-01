@@ -1,8 +1,19 @@
-import { TOCInline, Pre, BlogNewsletterForm } from '@/lib/pliny-ui-stub'
 import type { MDXComponents } from 'mdx/types'
 import Image from './Image'
 import CustomLink from './Link'
 import TableWrapper from './TableWrapper'
+
+function Pre({ children, ...props }: React.HTMLAttributes<HTMLPreElement>) {
+  return <pre {...props}>{children}</pre>
+}
+
+function TOCInline() {
+  return null
+}
+
+function BlogNewsletterForm() {
+  return null
+}
 
 export const components: MDXComponents = {
   Image,

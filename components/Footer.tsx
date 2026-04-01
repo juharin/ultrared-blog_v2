@@ -1,17 +1,11 @@
 import Link from './Link'
 import siteMetadata from '@/data/siteMetadata'
 import SocialIcon from '@/components/social-icons'
-import { NewsletterForm } from '@/lib/pliny-ui-stub'
 
 export default function Footer() {
   return (
     <footer>
       <div className="mt-8 flex flex-col items-center">
-        {siteMetadata.newsletter?.provider && (
-          <div className="flex items-center justify-center pb-12">
-            <NewsletterForm />
-          </div>
-        )}
         <div className="mb-3 flex space-x-4">
           <SocialIcon kind="mail" href={`mailto:${siteMetadata.email}`} size={6} />
           <SocialIcon kind="github" href={siteMetadata.github} size={6} />
@@ -29,7 +23,7 @@ export default function Footer() {
         </div>
         <div className="mb-8 text-sm text-gray-500 dark:text-gray-400">
           <Link href="https://github.com/timlrx/tailwind-nextjs-starter-blog">
-            Thanks to Tailwind Nextjs Theme! 👋
+            Thanks to Tailwind Nextjs Theme!
           </Link>
         </div>
       </div>

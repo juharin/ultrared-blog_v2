@@ -1,19 +1,18 @@
 import ListLayout from '@/layouts/ListLayoutWithTags'
-import { allCoreContent, sortPosts } from '@/lib/pliny-stub'
-import { allBlogs } from 'contentlayer/generated'
+import { getAllPosts } from '@/lib/content'
 
 const POSTS_PER_PAGE = 5
 
 export const generateStaticParams = async () => {
-  const totalPages = Math.ceil(allBlogs.length / POSTS_PER_PAGE)
+  const posts = getAllPosts()
+  const totalPages = Math.ceil(posts.length / POSTS_PER_PAGE)
   const paths = Array.from({ length: totalPages }, (_, i) => ({ page: (i + 1).toString() }))
-
   return paths
 }
 
 export default async function Page({ params }: { params: Promise<{ page: string }> }) {
   const { page } = await params
-  const posts = allCoreContent(sortPosts(allBlogs))
+  const posts = getAllPosts()
   const pageNumber = parseInt(page as string)
   const initialDisplayPosts = posts.slice(
     POSTS_PER_PAGE * (pageNumber - 1),

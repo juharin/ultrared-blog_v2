@@ -1,23 +1,28 @@
-import { Authors, allAuthors } from 'contentlayer/generated'
-import { MDXLayoutRenderer } from '@/lib/pliny-ui-stub'
+import { MDXRemote } from 'next-mdx-remote/rsc'
+import remarkGfm from 'remark-gfm'
+import type { PluggableList } from 'unified'
 import AuthorLayout from '@/layouts/AuthorLayout'
-import { coreContent } from '@/lib/pliny-stub'
+import { getAuthorBySlug } from '@/lib/content'
 import { genPageMetadata } from 'app/seo'
 
 export const metadata = genPageMetadata({ title: 'About' })
 
-export default function Page() {
-  const author = allAuthors.find((p) => p.slug === 'default')
+export default async function Page() {
+  const author = getAuthorBySlug('default')
   if (!author) {
-    return <div>Author content not yet available — content pipeline not connected.</div>
+    return <div>Author not found.</div>
   }
-  const mainContent = coreContent(author)
 
   return (
-    <>
-      <AuthorLayout content={mainContent}>
-        <MDXLayoutRenderer code={author.body.code} />
-      </AuthorLayout>
-    </>
+    <AuthorLayout content={author}>
+      <MDXRemote
+        source={author.body}
+        options={{
+          mdxOptions: {
+            remarkPlugins: [remarkGfm] as PluggableList,
+          },
+        }}
+      />
+    </AuthorLayout>
   )
 }

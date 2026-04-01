@@ -1,12 +1,18 @@
 import 'css/prism.css'
 import 'katex/dist/katex.css'
 
-import PageTitle from '@/components/PageTitle'
+import { MDXRemote } from 'next-mdx-remote/rsc'
+import remarkGfm from 'remark-gfm'
+import remarkMath from 'remark-math'
+import rehypeSlug from 'rehype-slug'
+import rehypeAutolinkHeadings from 'rehype-autolink-headings'
+import rehypePrismPlus from 'rehype-prism-plus'
+import rehypeKatex from 'rehype-katex'
+import type { PluggableList } from 'unified'
+
 import { components } from '@/components/MDXComponents'
-import { MDXLayoutRenderer } from '@/lib/pliny-ui-stub'
-import { sortPosts, coreContent, allCoreContent } from '@/lib/pliny-stub'
-import { allBlogs, allAuthors } from 'contentlayer/generated'
-import type { Authors, Blog } from 'contentlayer/generated'
+import { getAllPosts, getAuthorBySlug } from '@/lib/content'
+import type { BlogPost, Author } from '@/lib/content'
 import PostSimple from '@/layouts/PostSimple'
 import PostLayout from '@/layouts/PostLayout'
 import PostBanner from '@/layouts/PostBanner'
@@ -28,15 +34,14 @@ export async function generateMetadata({
 }): Promise<Metadata | undefined> {
   const { slug: slugParts } = await params
   const slug = decodeURI(slugParts.join('/'))
-  const post = allBlogs.find((p) => p.slug === slug)
-  const authorList = post?.authors || ['default']
-  const authorDetails = authorList.map((author) => {
-    const authorResults = allAuthors.find((p) => p.slug === author)
-    return coreContent(authorResults as Authors)
-  })
+  const posts = getAllPosts()
+  const post = posts.find((p) => p.slug === slug)
   if (!post) {
     return
   }
+
+  const authorList = post.authors || ['default']
+  const authorDetails = authorList.map((a) => getAuthorBySlug(a)).filter(Boolean) as Author[]
 
   const publishedAt = new Date(post.date).toISOString()
   const modifiedAt = new Date(post.lastmod || post.date).toISOString()
@@ -45,11 +50,9 @@ export async function generateMetadata({
   if (post.images) {
     imageList = typeof post.images === 'string' ? [post.images] : post.images
   }
-  const ogImages = imageList.map((img) => {
-    return {
-      url: img.includes('http') ? img : siteMetadata.siteUrl + img,
-    }
-  })
+  const ogImages = imageList.map((img) => ({
+    url: img.includes('http') ? img : siteMetadata.siteUrl + img,
+  }))
 
   return {
     title: post.title,
@@ -76,39 +79,49 @@ export async function generateMetadata({
 }
 
 export const generateStaticParams = async () => {
-  const paths = allBlogs.map((p) => ({ slug: p.slug.split('/') }))
-
-  return paths
+  const posts = getAllPosts()
+  return posts.map((p) => ({ slug: p.slug.split('/') }))
 }
 
 export default async function Page({ params }: { params: Promise<{ slug: string[] }> }) {
   const { slug: slugParts } = await params
   const slug = decodeURI(slugParts.join('/'))
-  // Filter out drafts in production
-  const sortedCoreContents = allCoreContent(sortPosts(allBlogs))
-  const postIndex = sortedCoreContents.findIndex((p) => p.slug === slug)
+  const posts = getAllPosts()
+  const postIndex = posts.findIndex((p) => p.slug === slug)
   if (postIndex === -1) {
     return notFound()
   }
 
-  const prev = sortedCoreContents[postIndex + 1]
-  const next = sortedCoreContents[postIndex - 1]
-  const post = allBlogs.find((p) => p.slug === slug) as Blog
-  const authorList = post?.authors || ['default']
-  const authorDetails = authorList.map((author) => {
-    const authorResults = allAuthors.find((p) => p.slug === author)
-    return coreContent(authorResults as Authors)
-  })
-  const mainContent = coreContent(post)
-  const jsonLd = post.structuredData
-  jsonLd['author'] = authorDetails.map((author) => {
-    return {
-      '@type': 'Person',
-      name: author.name,
-    }
-  })
+  const prev = posts[postIndex + 1]
+  const next = posts[postIndex - 1]
+  const post = posts[postIndex] as BlogPost
+  const authorList = post.authors || ['default']
+  const authorDetails = authorList.map((a) => getAuthorBySlug(a)).filter(Boolean) as Author[]
 
-  const Layout = layouts[post.layout || defaultLayout]
+  const jsonLd = {
+    ...post.structuredData,
+    author: authorDetails.map((author) => ({ '@type': 'Person', name: author.name })),
+  }
+
+  const Layout = layouts[(post.layout as keyof typeof layouts) || defaultLayout]
+
+  const mdxContent = (
+    <MDXRemote
+      source={post.body}
+      components={components}
+      options={{
+        mdxOptions: {
+          remarkPlugins: [remarkGfm, remarkMath] as PluggableList,
+          rehypePlugins: [
+            rehypeSlug,
+            rehypeAutolinkHeadings,
+            [rehypePrismPlus, { ignoreMissing: true }],
+            rehypeKatex,
+          ] as PluggableList,
+        },
+      }}
+    />
+  )
 
   return (
     <>
@@ -116,8 +129,8 @@ export default async function Page({ params }: { params: Promise<{ slug: string[
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <Layout content={mainContent} authorDetails={authorDetails} next={next} prev={prev}>
-        <MDXLayoutRenderer code={post.body.code} components={components} toc={post.toc} />
+      <Layout content={post} authorDetails={authorDetails} next={next} prev={prev}>
+        {mdxContent}
       </Layout>
     </>
   )

@@ -21,8 +21,7 @@
       "@/data/*": ["data/*"],
       "@/layouts/*": ["layouts/*"],
       "@/css/*": ["css/*"],
-      "@/lib/*": ["lib/*"],
-      "contentlayer/generated": ["./lib/content-stub"]
+      "@/lib/*": ["lib/*"]
     },
     "plugins": [
       {
@@ -38,9 +37,7 @@
     "**/*.ts",
     "**/*.tsx",
     "**/*.json",
-    ".contentlayer/generated",
-    ".contentlayer/generated/**/*.json",
     ".next/types/**/*.ts"
   ],
-  "exclude": ["node_modules", "contentlayer.config.ts"]
+  "exclude": ["node_modules"]
 }
