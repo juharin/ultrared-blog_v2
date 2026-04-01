@@ -1,7 +1,5 @@
-import { getAllPosts } from '@/lib/content'
-import Main from './Main'
+import Hero from './Hero'
 
-export default async function Page() {
-  const posts = getAllPosts()
-  return <Main posts={posts} />
+export default function Page() {
+  return <Hero />
 }

@@ -1,7 +1,17 @@
 import Image from './Image'
 import Link from './Link'
 
-const Card = ({ title, description, imgSrc, href }) => (
+const Card = ({
+  title,
+  description,
+  imgSrc,
+  href,
+}: {
+  title: any
+  description: any
+  imgSrc?: any
+  href: any
+}) => (
   <div className="md max-w-[544px] p-4 md:w-1/2">
     <div
       className={`${
