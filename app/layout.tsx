@@ -70,14 +70,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fff" />
       <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000" />
       <link rel="alternate" type="application/rss+xml" href="/feed.xml" />
-      <body className="bg-white text-black antialiased dark:bg-gray-950 dark:text-white">
+      <body className="bg-white text-black antialiased dark:bg-black dark:text-white">
         <ThemeProviders>
           <SectionContainer>
             <div className="flex h-screen flex-col justify-between font-sans">
               <Header />
-              <main className="mb-auto max-w-6xl px-10 sm:max-w-5xl sm:px-10 xl:max-w-6xl">
-                {children}
-              </main>
+              <main className="mb-auto">{children}</main>
               <Footer />
             </div>
           </SectionContainer>

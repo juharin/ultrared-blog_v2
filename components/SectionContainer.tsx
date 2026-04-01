@@ -1,9 +1,3 @@
-import { ReactNode } from 'react'
-
-interface Props {
-  children: ReactNode
-}
-
-export default function SectionContainer({ children }: Props) {
-  return <section className="mx-auto">{children}</section>
+export default function SectionContainer({ children }: { children: React.ReactNode }) {
+  return <section className="mx-auto max-w-4xl px-6 sm:px-8">{children}</section>
 }
