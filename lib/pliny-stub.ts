@@ -1,6 +1,6 @@
 // Temporary stubs for pliny utilities — replaced in Phase 2.
 
-import type { Blog } from 'contentlayer/generated'
+import type { Blog } from './content-stub'
 
 // Identity type — in pliny this strips internal fields, but our stub types don't have them.
 export type CoreContent<T> = T

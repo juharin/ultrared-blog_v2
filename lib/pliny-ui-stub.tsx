@@ -33,7 +33,3 @@ export function BlogNewsletterForm() {
 export function Bleed({ children }: { children: React.ReactNode }) {
   return <div>{children}</div>
 }
-
-export function Comments({ commentsConfig, slug }: { commentsConfig: unknown; slug: string }) {
-  return null
-}
