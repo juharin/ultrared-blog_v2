@@ -20,10 +20,7 @@ const Header = () => {
   return (
     <header className="flex items-center justify-between py-8">
       <Link href="/" aria-label="Ultrared">
-        <div className="flex items-center gap-3">
-          <div className="h-8 w-8">{isDark ? <LightLogo /> : <DarkLogo />}</div>
-          <span className="text-sm font-extrabold tracking-[0.2em] uppercase">ULTRARED</span>
-        </div>
+        <div className="h-10 w-10">{isDark ? <LightLogo /> : <DarkLogo />}</div>
       </Link>
       <div className="flex items-center gap-6">
         <nav className="hidden items-center gap-6 sm:flex">

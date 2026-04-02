@@ -67,7 +67,7 @@ export default function ListLayoutWithTags({
     <div className="pt-12 pb-16">
       {/* Header */}
       <div className="mb-12">
-        <h1 className="text-5xl font-black tracking-tighter text-black sm:text-6xl dark:text-white">
+        <h1 className="text-6xl font-black tracking-tighter text-black sm:text-7xl lg:text-8xl dark:text-white">
           {title === 'All Posts' ? 'LOG' : title.toUpperCase()}
         </h1>
         <p className="mt-2 font-mono text-sm text-neutral-500">

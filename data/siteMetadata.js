@@ -11,7 +11,7 @@ const siteMetadata = {
   socialBanner: '/static/images/twitter-card.png',
   email: 'address@yoursite.com',
   github: 'https://github.com/juharin',
-  twitter: 'https://twitter.com/juharinne',
+  bluesky: 'https://bsky.app/profile/juharinne.bsky.social',
   youtube: 'https://youtube.com/@juharinne',
   linkedin: 'https://www.linkedin.com/in/juha-rinne',
   instagram: 'https://www.instagram.com/juharinne',

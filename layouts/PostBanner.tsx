@@ -25,7 +25,7 @@ export default function PostMinimal({ content, next, prev, children }: LayoutPro
       <h1 className="mt-8 text-3xl font-black tracking-tighter text-black sm:text-4xl dark:text-white">
         {title}
       </h1>
-      <div className="prose dark:prose-invert mt-8 max-w-none">{children}</div>
+      <div className="prose prose-lg dark:prose-invert mt-8 max-w-none">{children}</div>
       <footer className="mt-12 border-t border-neutral-200 pt-6 dark:border-neutral-800">
         <div className="flex justify-between font-mono text-sm">
           {prev && prev.path ? (

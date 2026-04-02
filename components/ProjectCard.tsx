@@ -20,13 +20,9 @@ export default function ProjectCard({ project, index }: { project: Project; inde
         <div className="min-w-0 flex-1">
           {/* Title */}
           <h2 className="text-lg font-bold tracking-tight text-black sm:text-xl dark:text-white">
-            {project.href ? (
-              <Link href={project.href} className="hover:underline">
-                {project.title}
-              </Link>
-            ) : (
-              project.title
-            )}
+            <Link href={`/projects/${project.slug}`} className="hover:underline">
+              {project.title}
+            </Link>
           </h2>
 
           {/* Description */}
@@ -47,14 +43,12 @@ export default function ProjectCard({ project, index }: { project: Project; inde
                 repo →
               </Link>
             )}
-            {project.href && (
-              <Link
-                href={project.href}
-                className="font-mono text-xs text-neutral-400 hover:text-black dark:hover:text-white"
-              >
-                view →
-              </Link>
-            )}
+            <Link
+              href={`/projects/${project.slug}`}
+              className="font-mono text-xs text-neutral-400 hover:text-black dark:hover:text-white"
+            >
+              view →
+            </Link>
           </div>
         </div>
       </div>

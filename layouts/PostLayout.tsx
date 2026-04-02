@@ -45,7 +45,7 @@ export default function PostLayout({ content, next, prev, children }: LayoutProp
       </header>
 
       {/* Content */}
-      <div className="prose dark:prose-invert max-w-none">{children}</div>
+      <div className="prose prose-lg dark:prose-invert max-w-none">{children}</div>
 
       {/* Navigation */}
       <footer className="mt-12 border-t border-neutral-200 pt-6 dark:border-neutral-800">
