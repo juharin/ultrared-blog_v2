@@ -29,7 +29,7 @@ export default function Hero() {
       {/* Featured projects grid */}
       <div className="grid grid-cols-1 gap-px bg-neutral-200 sm:grid-cols-3 dark:bg-neutral-800">
         {featured.map((project, i) => (
-          <div key={project.title} className="bg-white p-5 dark:bg-black">
+          <div key={project.title} className="bg-[#fafafa] p-5 dark:bg-black">
             <p className="mb-1 font-mono text-xs" style={{ color: spectrumColors[i] }}>
               {String(i + 1).padStart(2, '0')}
             </p>
