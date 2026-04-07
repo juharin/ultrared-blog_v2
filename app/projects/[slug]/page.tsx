@@ -36,11 +36,7 @@ export async function generateMetadata({
   }
 }
 
-export default async function ProjectPage({
-  params,
-}: {
-  params: Promise<{ slug: string }>
-}) {
+export default async function ProjectPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
   const projectIndex = projectsData.findIndex((p) => p.slug === slug)
   if (projectIndex === -1) return notFound()
@@ -59,9 +55,7 @@ export default async function ProjectPage({
         <h1 className="mt-1 text-4xl font-black tracking-tighter text-black sm:text-5xl lg:text-6xl dark:text-white">
           {project.title}
         </h1>
-        <p className="mt-2 text-lg text-neutral-500 dark:text-neutral-400">
-          {project.description}
-        </p>
+        <p className="mt-2 text-lg text-neutral-500 dark:text-neutral-400">{project.description}</p>
         <div className="mt-4 flex flex-wrap items-center gap-4">
           <span className="font-mono text-sm text-neutral-400 dark:text-neutral-600">
             {project.tech}
