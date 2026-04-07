@@ -43,5 +43,9 @@ yarn-error.log*
 .env.test.local
 .env.production.local
 
-# Contentlayer
+# Contentlayer (legacy)
 .contentlayer
+
+# AI tooling — ephemeral working state
+.superpowers/brainstorm/
+.claude/worktrees/
