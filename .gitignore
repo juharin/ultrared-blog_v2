@@ -49,3 +49,9 @@ yarn-error.log*
 # AI tooling — ephemeral working state
 .superpowers/brainstorm/
 .claude/worktrees/
+
+# Playwright
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
