@@ -91,8 +91,8 @@ A Next.js blog deployed on Vercel. Posts are written in MDX and live in the repo
 ## Status Log
 
 ### 2026-04-09
-- What was done: Replaced placeholder projects with 6 real GitHub repos (Pack It Up, Macodoro, Embed Flutter, Claude Usage, Web Tricks, Ultrared). Added status/category badges to project cards. Switched project detail pages from MDX files to data-only approach. Cleaned up unused project MDX pipeline.
-- What's next: Add test infrastructure (Vitest + Playwright). Then continue with RSS feed and newsletter setup.
+- What was done: Replaced placeholder projects with 6 real GitHub repos (Pack It Up, Macodoro, Embed Flutter, Claude Usage, Web Tricks, Ultrared). Added status/category badges to project cards. Switched project detail pages from MDX files to data-only approach. Cleaned up unused project MDX pipeline. Added test infrastructure: Vitest for unit tests (11 tests covering content pipeline and utils), Playwright for smoke tests (5 tests covering homepage, projects, blog), and GitHub Actions CI workflow.
+- What's next: Continue with RSS feed and newsletter setup (Phase 1 priorities).
 - Blockers: None
 
 ### 2026-04-08
