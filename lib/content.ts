@@ -170,23 +170,3 @@ export function getAllAuthors(): Author[] {
 export function getAuthorBySlug(slug: string): Author | undefined {
   return readAllAuthors().find((a) => a.slug === slug)
 }
-
-// --- Project content pipeline ---
-
-const PROJECTS_DIR = path.join(process.cwd(), 'data/projects')
-
-export type ProjectContent = {
-  title: string
-  slug: string
-  body: string
-}
-
-export function getProjectContent(slug: string): ProjectContent | undefined {
-  const mdxPath = path.join(PROJECTS_DIR, `${slug}.mdx`)
-  const mdPath = path.join(PROJECTS_DIR, `${slug}.md`)
-  const filePath = fs.existsSync(mdxPath) ? mdxPath : fs.existsSync(mdPath) ? mdPath : null
-  if (!filePath) return undefined
-  const source = fs.readFileSync(filePath, 'utf8')
-  const { data, content } = matter(source)
-  return { title: data.title ?? 'Untitled', slug, body: content }
-}
