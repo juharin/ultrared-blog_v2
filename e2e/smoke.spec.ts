@@ -43,6 +43,21 @@ test.describe('Projects', () => {
   })
 })
 
+test.describe('RSS Feed', () => {
+  test('feed.xml returns valid RSS', async ({ request }) => {
+    const response = await request.get('/feed.xml')
+    expect(response.status()).toBe(200)
+    expect(response.headers()['content-type']).toContain('application/rss+xml')
+
+    const body = await response.text()
+    expect(body).toContain('<rss version="2.0"')
+    expect(body).toContain('<channel>')
+    expect(body).toContain('<item>')
+    // Draft post should not appear
+    expect(body).not.toContain('My fancy title')
+  })
+})
+
 test.describe('Blog', () => {
   test('blog listing shows posts', async ({ page }) => {
     await page.goto('/blog')

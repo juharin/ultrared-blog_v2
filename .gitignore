@@ -20,9 +20,8 @@ public/sitemap.xml
 
 # production
 /build
-*.xml
 
-# rss feed
+# build-generated XML (sitemap, old static feed)
 /public/feed.xml
 
 # search
