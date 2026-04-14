@@ -23,7 +23,7 @@ export default function NewsletterForm({ source }: Props) {
   const [error, setError] = useState<string | null>(null)
   const [alreadySubscribed, setAlreadySubscribed] = useState(false)
 
-  async function onSubmit(e: React.FormEvent) {
+  async function onSubmit(e: React.SyntheticEvent<HTMLFormElement>) {
     e.preventDefault()
     setError(null)
     if (!EMAIL_RE.test(email)) {
