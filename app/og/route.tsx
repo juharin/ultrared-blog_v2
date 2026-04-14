@@ -1,3 +1,4 @@
+import type { ReactElement } from 'react'
 import { ImageResponse } from 'next/og'
 import { NextResponse } from 'next/server'
 import { loadFonts } from './_lib/fonts'
@@ -19,7 +20,7 @@ export async function GET(request: Request) {
     const type = url.searchParams.get('type') ?? 'home'
     const title = url.searchParams.get('title') ?? ''
 
-    let element
+    let element: ReactElement
     switch (type) {
       case 'post':
         if (!title) return fallback(siteMetadata.siteUrl)
