@@ -46,12 +46,13 @@ export async function generateMetadata({
   const publishedAt = new Date(post.date).toISOString()
   const modifiedAt = new Date(post.lastmod || post.date).toISOString()
   const authors = authorDetails.map((author) => author.name)
-  let imageList = [siteMetadata.socialBanner]
+  const dynamicOg = `${siteMetadata.siteUrl.replace(/\/+$/, '')}/og?type=post&title=${encodeURIComponent(post.title)}`
+  let imageList: string[] = [dynamicOg]
   if (post.images) {
     imageList = typeof post.images === 'string' ? [post.images] : post.images
   }
   const ogImages = imageList.map((img) => ({
-    url: img.includes('http') ? img : siteMetadata.siteUrl + img,
+    url: img.startsWith('http') ? img : siteMetadata.siteUrl + img,
   }))
 
   return {

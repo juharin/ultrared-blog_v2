@@ -8,7 +8,7 @@ const siteMetadata = {
   siteUrl: 'https://ultrared-blog-v2.vercel.app/',
   siteRepo: 'https://github.com/juharin/ultrared-blog_v2',
   siteLogo: '/static/images/logo.png',
-  socialBanner: '/static/images/twitter-card.png',
+  socialBanner: '/og/default.png',
   email: 'address@yoursite.com',
   github: 'https://github.com/juharin',
   bluesky: 'https://bsky.app/profile/juharinne.bsky.social',
