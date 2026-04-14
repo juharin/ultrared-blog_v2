@@ -5,7 +5,7 @@ const siteMetadata = {
   description: 'Beyond the visible spectrum — software, projects, and writing by Juha Rinne',
   language: 'en-us',
   theme: 'system',
-  siteUrl: 'https://ultrared-blog-v2.vercel.app/',
+  siteUrl: 'https://ultrared-blog-v2.vercel.app',
   siteRepo: 'https://github.com/juharin/ultrared-blog_v2',
   siteLogo: '/static/images/logo.png',
   socialBanner: '/og/default.png',

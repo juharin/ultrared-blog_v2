@@ -15,7 +15,7 @@ function escapeXml(str: string): string {
 export function GET() {
   const posts = getAllPosts()
   const { title, author, description, language } = siteMetadata
-  const siteUrl = siteMetadata.siteUrl.replace(/\/+$/, '')
+  const { siteUrl } = siteMetadata
 
   const lastPostDate = posts.length > 0 ? new Date(posts[0].date).toUTCString() : ''
 
