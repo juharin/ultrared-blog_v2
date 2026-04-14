@@ -1,6 +1,7 @@
 import type { MDXComponents } from 'mdx/types'
 import Image from './Image'
 import CustomLink from './Link'
+import NewsletterCTA from './NewsletterCTA'
 import TableWrapper from './TableWrapper'
 
 function Pre({ children, ...props }: React.HTMLAttributes<HTMLPreElement>) {
@@ -12,7 +13,7 @@ function TOCInline() {
 }
 
 function BlogNewsletterForm() {
-  return null
+  return <NewsletterCTA source="post" />
 }
 
 export const components: MDXComponents = {
