@@ -2,6 +2,7 @@ import { ReactNode } from 'react'
 import Image from '@/components/Image'
 import type { BlogPost as Blog, CoreContent } from '@/lib/content'
 import Link from '@/components/Link'
+import NewsletterCTA from '@/components/NewsletterCTA'
 
 interface LayoutProps {
   content: CoreContent<Blog>
@@ -26,6 +27,7 @@ export default function PostMinimal({ content, next, prev, children }: LayoutPro
         {title}
       </h1>
       <div className="prose prose-lg dark:prose-invert mt-8 max-w-none">{children}</div>
+      <NewsletterCTA source="post" />
       <footer className="mt-12 border-t border-neutral-200 pt-6 dark:border-neutral-800">
         <div className="flex justify-between font-mono text-sm">
           {prev && prev.path ? (

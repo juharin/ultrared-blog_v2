@@ -3,6 +3,7 @@ import { formatDate } from '@/lib/utils'
 import type { BlogPost as Blog, CoreContent } from '@/lib/content'
 import Link from '@/components/Link'
 import siteMetadata from '@/data/siteMetadata'
+import NewsletterCTA from '@/components/NewsletterCTA'
 
 interface LayoutProps {
   content: CoreContent<Blog>
@@ -31,6 +32,8 @@ export default function PostLayout({ content, next, prev, children }: LayoutProp
 
       {/* Content */}
       <div className="prose prose-lg dark:prose-invert max-w-none">{children}</div>
+
+      <NewsletterCTA source="post" />
 
       {/* Navigation */}
       <footer className="mt-12 border-t border-neutral-200 pt-6 dark:border-neutral-800">

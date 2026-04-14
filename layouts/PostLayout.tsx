@@ -3,6 +3,7 @@ import type { BlogPost as Blog, Author as Authors, CoreContent } from '@/lib/con
 import Link from '@/components/Link'
 import Tag from '@/components/Tag'
 import siteMetadata from '@/data/siteMetadata'
+import NewsletterCTA from '@/components/NewsletterCTA'
 
 const postDateTemplate: Intl.DateTimeFormatOptions = {
   year: 'numeric',
@@ -46,6 +47,8 @@ export default function PostLayout({ content, next, prev, children }: LayoutProp
 
       {/* Content */}
       <div className="prose prose-lg dark:prose-invert max-w-none">{children}</div>
+
+      <NewsletterCTA source="post" />
 
       {/* Navigation */}
       <footer className="mt-12 border-t border-neutral-200 pt-6 dark:border-neutral-800">
