@@ -74,6 +74,7 @@ export function renderPost(title: string): ReactElement {
       <div
         style={{
           display: 'flex',
+          flexDirection: 'column',
           fontSize: size,
           fontWeight: 700,
           lineHeight: 1.05,

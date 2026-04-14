@@ -3,14 +3,14 @@ import { ImageResponse } from 'next/og'
 import { NextResponse } from 'next/server'
 import { loadFonts } from './_lib/fonts'
 import { renderHome, renderNewsletter, renderPost } from './_lib/render'
-import siteMetadata from '@/data/siteMetadata'
 
 export const runtime = 'edge'
 
 const FALLBACK_PATH = '/og/default.png'
+const MAX_TITLE_LENGTH = 200
 
-function fallback(baseUrl: string) {
-  const target = new URL(FALLBACK_PATH, baseUrl)
+function fallback(request: Request) {
+  const target = new URL(FALLBACK_PATH, request.url)
   return NextResponse.redirect(target, 302)
 }
 
@@ -23,7 +23,7 @@ export async function GET(request: Request) {
     let element: ReactElement
     switch (type) {
       case 'post':
-        if (!title) return fallback(siteMetadata.siteUrl)
+        if (!title || title.length > MAX_TITLE_LENGTH) return fallback(request)
         element = renderPost(title)
         break
       case 'newsletter':
@@ -33,7 +33,7 @@ export async function GET(request: Request) {
         element = renderHome()
         break
       default:
-        return fallback(siteMetadata.siteUrl)
+        return fallback(request)
     }
 
     const fonts = await loadFonts()
@@ -42,11 +42,11 @@ export async function GET(request: Request) {
       height: 630,
       fonts,
       headers: {
-        'Cache-Control': 'public, max-age=31536000, s-maxage=31536000, immutable',
+        'Cache-Control': 'public, max-age=0, s-maxage=86400, stale-while-revalidate=604800',
       },
     })
   } catch (err) {
     console.error('OG render failed:', err)
-    return fallback(siteMetadata.siteUrl)
+    return fallback(request)
   }
 }

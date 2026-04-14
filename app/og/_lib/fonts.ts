@@ -1,4 +1,4 @@
-export type LoadedFont = {
+type LoadedFont = {
   name: string
   data: ArrayBuffer
   weight: 300 | 700

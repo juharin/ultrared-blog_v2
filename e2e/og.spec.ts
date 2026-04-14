@@ -36,4 +36,24 @@ test.describe('OG images', () => {
     expect(response.status()).toBe(302)
     expect(response.headers()['location']).toContain('/og/default.png')
   })
+
+  test('variants render distinct images', async ({ request }) => {
+    const [home, newsletter, post] = await Promise.all([
+      request.get('/og?type=home').then((r) => r.body()),
+      request.get('/og?type=newsletter').then((r) => r.body()),
+      request.get('/og?type=post&title=Distinct%20Title').then((r) => r.body()),
+    ])
+    expect(home.equals(newsletter)).toBe(false)
+    expect(home.equals(post)).toBe(false)
+    expect(newsletter.equals(post)).toBe(false)
+  })
+
+  test('overly long title redirects to fallback', async ({ request }) => {
+    const longTitle = 'x'.repeat(201)
+    const response = await request.get(`/og?type=post&title=${longTitle}`, {
+      maxRedirects: 0,
+    })
+    expect(response.status()).toBe(302)
+    expect(response.headers()['location']).toContain('/og/default.png')
+  })
 })
