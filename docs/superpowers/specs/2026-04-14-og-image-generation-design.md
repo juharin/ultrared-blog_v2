@@ -74,14 +74,14 @@ app/
     route.tsx              # edge handler: parses ?type=, dispatches, returns ImageResponse
     _lib/
       render.tsx           # JSX templates for post/home/newsletter
-      fonts.ts             # loads Space Grotesk TTFs via fs at module init
+      fonts.ts             # loads Space Grotesk WOFFs via fetch at request time
       sizing.ts            # pickFontSize(title) helper
 public/
   og/
     default.png            # pre-rendered homepage OG (static fallback)
     fonts/
-      SpaceGrotesk-Light.ttf
-      SpaceGrotesk-Bold.ttf
+      SpaceGrotesk-Light.woff
+      SpaceGrotesk-Bold.woff
 ```
 
 **Runtime:** `export const runtime = 'edge'` on the route. Vercel edge-caches responses keyed on the full URL, so identical `?type=post&title=…` requests are served from cache after first render.

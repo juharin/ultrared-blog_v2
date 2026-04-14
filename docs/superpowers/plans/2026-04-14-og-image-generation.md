@@ -17,7 +17,7 @@
 **Create:**
 - `app/og/route.tsx` — edge route handler, dispatch, fallback redirect
 - `app/og/_lib/render.tsx` — three JSX templates (post, home, newsletter)
-- `app/og/_lib/fonts.ts` — loads Space Grotesk TTFs via `import.meta.url`
+- `app/og/_lib/fonts.ts` — loads Space Grotesk WOFFs via `import.meta.url`
 - `app/og/_lib/sizing.ts` — `pickFontSize(title)` helper
 - `app/og/_lib/__tests__/sizing.test.ts` — unit test for sizing
 - `app/og/_fonts/SpaceGrotesk-Light.woff` — weight 300
@@ -49,7 +49,7 @@ mkdir -p app/og/_fonts
 
 Expected: directory exists.
 
-- [ ] **Step 2: Download both TTFs**
+- [ ] **Step 2: Download both WOFFs**
 
 Run:
 ```bash
@@ -65,7 +65,7 @@ Expected: both files present, each ~40-80KB. Verify with `ls -l app/og/_fonts/`.
 
 ```bash
 git add app/og/_fonts/
-git commit -m "chore: bundle Space Grotesk TTFs for OG rendering"
+git commit -m "chore: bundle Space Grotesk WOFFs for OG rendering"
 ```
 
 ---
@@ -161,7 +161,7 @@ export type LoadedFont = {
   style: 'normal' | 'italic'
 }
 
-async function loadTTF(url: URL): Promise<ArrayBuffer> {
+async function loadFont(url: URL): Promise<ArrayBuffer> {
   const res = await fetch(url)
   if (!res.ok) {
     throw new Error(`Failed to load font at ${url.toString()}: ${res.status}`)
@@ -171,8 +171,8 @@ async function loadTTF(url: URL): Promise<ArrayBuffer> {
 
 export async function loadFonts(): Promise<LoadedFont[]> {
   const [bold, light] = await Promise.all([
-    loadTTF(new URL('../_fonts/SpaceGrotesk-Bold.woff', import.meta.url)),
-    loadTTF(new URL('../_fonts/SpaceGrotesk-Light.woff', import.meta.url)),
+    loadFont(new URL('../_fonts/SpaceGrotesk-Bold.woff', import.meta.url)),
+    loadFont(new URL('../_fonts/SpaceGrotesk-Light.woff', import.meta.url)),
   ])
   return [
     { name: 'Space Grotesk', data: bold, weight: 700, style: 'normal' },
