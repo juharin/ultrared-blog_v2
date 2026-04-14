@@ -1,30 +1,11 @@
 export const runtime = 'edge'
 
+import { checkRateLimit } from './rate-limiter'
+
 const VALID_SOURCES = ['post', 'homepage', 'newsletter-page'] as const
 type Source = (typeof VALID_SOURCES)[number]
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-
-const RATE_LIMIT_MAX = 5
-const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000
-type Bucket = { count: number; resetAt: number }
-const buckets = new Map<string, Bucket>()
-
-function checkRateLimit(ip: string): boolean {
-  const now = Date.now()
-  const bucket = buckets.get(ip)
-  if (!bucket || bucket.resetAt < now) {
-    buckets.set(ip, { count: 1, resetAt: now + RATE_LIMIT_WINDOW_MS })
-    return true
-  }
-  if (bucket.count >= RATE_LIMIT_MAX) return false
-  bucket.count++
-  return true
-}
-
-export function __resetRateLimiter(): void {
-  buckets.clear()
-}
 
 function json(status: number, body: unknown): Response {
   return new Response(JSON.stringify(body), {

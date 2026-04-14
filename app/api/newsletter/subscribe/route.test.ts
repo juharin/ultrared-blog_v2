@@ -11,9 +11,9 @@ function makeRequest(body: unknown, headers: Record<string, string> = {}) {
 async function loadRoute() {
   vi.resetModules()
   process.env.BUTTONDOWN_API_KEY = 'test-key'
-  const mod = await import('./route')
-  mod.__resetRateLimiter()
-  return mod
+  const { resetRateLimiter } = await import('./rate-limiter')
+  resetRateLimiter()
+  return import('./route')
 }
 
 describe('POST /api/newsletter/subscribe', () => {
