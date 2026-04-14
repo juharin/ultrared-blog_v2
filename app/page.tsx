@@ -2,12 +2,14 @@ import type { Metadata } from 'next'
 import Hero from './Hero'
 import siteMetadata from '@/data/siteMetadata'
 
+const ogUrl = `${siteMetadata.siteUrl.replace(/\/+$/, '')}/og?type=home`
+
 export const metadata: Metadata = {
   openGraph: {
-    images: [`${siteMetadata.siteUrl}/og?type=home`],
+    images: [ogUrl],
   },
   twitter: {
-    images: [`${siteMetadata.siteUrl}/og?type=home`],
+    images: [ogUrl],
   },
 }
 
