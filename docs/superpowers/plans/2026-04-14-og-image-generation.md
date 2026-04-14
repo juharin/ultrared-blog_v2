@@ -20,8 +20,8 @@
 - `app/og/_lib/fonts.ts` — loads Space Grotesk TTFs via `import.meta.url`
 - `app/og/_lib/sizing.ts` — `pickFontSize(title)` helper
 - `app/og/_lib/__tests__/sizing.test.ts` — unit test for sizing
-- `app/og/_fonts/SpaceGrotesk-Light.ttf` — weight 300
-- `app/og/_fonts/SpaceGrotesk-Bold.ttf` — weight 700
+- `app/og/_fonts/SpaceGrotesk-Light.woff` — weight 300
+- `app/og/_fonts/SpaceGrotesk-Bold.woff` — weight 700
 - `public/og/default.png` — static fallback, generated from `/og?type=home` (Task 7)
 - `e2e/og.spec.ts` — Playwright smoke tests for the three variants
 
@@ -35,8 +35,8 @@
 ## Task 1: Add Space Grotesk font files
 
 **Files:**
-- Create: `app/og/_fonts/SpaceGrotesk-Bold.ttf`
-- Create: `app/og/_fonts/SpaceGrotesk-Light.ttf`
+- Create: `app/og/_fonts/SpaceGrotesk-Bold.woff`
+- Create: `app/og/_fonts/SpaceGrotesk-Light.woff`
 
 Space Grotesk is Open Font License, download from Google Fonts static files. We need weights 700 (Bold) and 300 (Light). Place them alongside the renderer so `new URL('./path', import.meta.url)` works under Next's bundler.
 
@@ -53,10 +53,10 @@ Expected: directory exists.
 
 Run:
 ```bash
-curl -L -o app/og/_fonts/SpaceGrotesk-Bold.ttf \
-  "https://github.com/floriankarsten/space-grotesk/raw/master/fonts/ttf/SpaceGrotesk-Bold.ttf"
-curl -L -o app/og/_fonts/SpaceGrotesk-Light.ttf \
-  "https://github.com/floriankarsten/space-grotesk/raw/master/fonts/ttf/SpaceGrotesk-Light.ttf"
+curl -L -o app/og/_fonts/SpaceGrotesk-Bold.woff \
+  "https://github.com/floriankarsten/space-grotesk/raw/master/fonts/ttf/SpaceGrotesk-Bold.woff"
+curl -L -o app/og/_fonts/SpaceGrotesk-Light.woff \
+  "https://github.com/floriankarsten/space-grotesk/raw/master/fonts/ttf/SpaceGrotesk-Light.woff"
 ```
 
 Expected: both files present, each ~40-80KB. Verify with `ls -l app/og/_fonts/`.
@@ -171,8 +171,8 @@ async function loadTTF(url: URL): Promise<ArrayBuffer> {
 
 export async function loadFonts(): Promise<LoadedFont[]> {
   const [bold, light] = await Promise.all([
-    loadTTF(new URL('../_fonts/SpaceGrotesk-Bold.ttf', import.meta.url)),
-    loadTTF(new URL('../_fonts/SpaceGrotesk-Light.ttf', import.meta.url)),
+    loadTTF(new URL('../_fonts/SpaceGrotesk-Bold.woff', import.meta.url)),
+    loadTTF(new URL('../_fonts/SpaceGrotesk-Light.woff', import.meta.url)),
   ])
   return [
     { name: 'Space Grotesk', data: bold, weight: 700, style: 'normal' },
