@@ -1,0 +1,112 @@
+---
+title: "OAuth in 2026: The Patterns Enterprise Apps Actually Need"
+date: 2026-08-12
+description: "A practical guide to OAuth 2.0 and OIDC patterns for enterprise applications — which flows to use, which to avoid, and the security pitfalls that still catch teams."
+tags:
+  - oauth
+  - security
+  - enterprise
+  - backend
+draft: true
+---
+
+{/* 
+=====================================
+OBSIDIAN REFERENCE NOTES
+=====================================
+
+Primary source:
+- Tech/OAuth 2.0 and OIDC Deep Dive.md (537 lines — comprehensive)
+  → OAuth 2.0 as authorization, OIDC as authentication layer
+  → Authorization flows:
+    - Authorization Code Flow (most secure, confidential clients)
+    - PKCE extension (mandatory in OAuth 2.1 for public clients)
+    - Client Credentials (M2M communication)
+    - Implicit Flow (DEPRECATED)
+    - Resource Owner Password Credentials (REMOVED in OAuth 2.1)
+    - Device Authorization Flow (IoT, limited input)
+  → Mermaid diagrams for each flow
+  → OIDC: ID Token as JWT with claims
+  → OIDC Flows: Auth Code + openid, Implicit (deprecated), Hybrid, Device Auth
+  → Tokens: Access, Refresh, ID Tokens, Authorization Codes
+  → Use case scenarios: selecting flows for different app types
+  → Security challenges:
+    - Auth Code Interception, CSRF, Access Token Theft
+    - Refresh Token Theft, Redirect URI Manipulation
+    - Open Redirect Attacks, Mix-Up Attacks
+    - ID Token Replay Attacks, Client Secret Exposure
+  → Anti-fraud: Anomaly Detection, Risk-Based Auth, Token Binding (mTLS/DPoP)
+
+Secondary sources:
+- Tech/Web/Micro-frontends.md
+  → Purchase flow authentication with Elisa ID + JWT
+  → MFE-specific auth challenges (host → MFE token passing)
+
+Angle: Not another OAuth tutorial. Focus on the decision framework:
+which flow for which situation, and the security mistakes that still
+get shipped to production. Include the MFE auth angle as a unique twist.
+*/}
+
+## Introduction
+
+{/* Hook: "OAuth is 'solved' — and yet teams still get it wrong in predictable ways." */}
+
+## The 2026 Landscape: What's Changed
+
+{/* OAuth 2.1 incoming, Implicit and ROPC officially dead, PKCE everywhere */}
+
+## The Decision Framework
+
+### Web Apps (Server-Rendered)
+
+{/* Authorization Code Flow. The default. Why it's still the best. */}
+
+### SPAs and Mobile Apps
+
+{/* Authorization Code + PKCE. Why Implicit was never safe. */}
+
+### Machine-to-Machine
+
+{/* Client Credentials. Service accounts, API keys, and when to use what. */}
+
+### IoT and Limited-Input Devices
+
+{/* Device Authorization Flow. The QR code pattern. */}
+
+## The MFE Auth Problem
+
+{/* How do you pass auth from a host app to micro-frontends? */}
+{/* JWT forwarding, token scoping, the Elisa approach */}
+
+## Security Pitfalls That Still Ship
+
+### Redirect URI Manipulation
+
+{/* Why allowlists aren't enough */}
+
+### Token Storage in SPAs
+
+{/* localStorage is not secure. The BFF pattern. */}
+
+### Refresh Token Rotation
+
+{/* Why single-use refresh tokens matter */}
+
+### Mix-Up Attacks
+
+{/* When you support multiple identity providers */}
+
+## Modern Defenses
+
+{/* DPoP, mTLS token binding, risk-based authentication */}
+
+## Practical Checklist
+
+{/* 
+A "before you ship" OAuth checklist for engineering teams:
+- [ ] PKCE enabled for all public clients
+- [ ] Refresh token rotation with reuse detection
+- [ ] Strict redirect URI validation
+- [ ] Token storage in httpOnly cookies (not localStorage)
+- [ ] ...
+*/}

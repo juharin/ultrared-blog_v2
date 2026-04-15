@@ -1,0 +1,78 @@
+---
+title: "The Architecture Decisions That Actually Matter at Scale"
+date: 2026-06-17
+description: "Six principles for building frontend applications that scale — from the CTO of Vercel and my own experience at a 100+ developer organization."
+tags:
+  - frontend-architecture
+  - engineering-at-scale
+  - best-practices
+  - monorepo
+draft: true
+---
+
+{/* 
+=====================================
+OBSIDIAN REFERENCE NOTES
+=====================================
+
+Primary source:
+- Tech/Web/Build scalable frontend apps.md
+  → Malte Ubl (Vercel CTO) six principles:
+    1. Tear down barriers — monorepo over internal npm packages
+    2. Make it easy to delete code — colocation of styles + data fetching
+    3. Migrate incrementally — step-by-step, not big bang
+    4. Always get better, never get worse — lint rules + tech debt burndown
+    5. Embrace lack of knowledge — "obvious right ways" + automatic alerts
+    6. Eliminate systematic complexity — remove problems, don't ease them
+  → Google's Rosie tool for automated large changesets
+
+Secondary sources:
+- Tech/Web/Micro-frontends.md
+  → Practical examples of these principles applied (or violated)
+  → Architecture decisions around caching, auth, client storage
+
+- Elisa/Elisa Design System work.md
+  → "Make it easy to delete code" in practice with design systems
+  → Governance as an architecture decision
+
+Angle: Each principle illustrated with a real story or example from Elisa.
+Not just repeating Malte Ubl's talk — adding your own hard-won context.
+*/}
+
+## Introduction
+
+{/* Hook: "Most architecture articles are about choosing technologies. The decisions that actually matter are about choosing principles." */}
+
+## 1. Tear Down Barriers
+
+{/* Monorepo over internal npm packages. Why shared code shouldn't have release cycles. */}
+{/* Your example: what happened when teams had separate repos at Elisa */}
+
+## 2. Make It Easy to Delete Code
+
+{/* Colocation principle. Styles, data fetching, and logic near the component. */}
+{/* Design system angle: when shared components become undeletable dead weight */}
+
+## 3. Migrate Incrementally
+
+{/* Step-by-step beats big bang. Every time. */}
+{/* MFE migration story — how you moved features one at a time */}
+
+## 4. Always Get Better, Never Get Worse
+
+{/* Lint rules as architecture guardrails. Tech debt burndown charts. */}
+{/* The ratchet pattern: new code must meet the new standard */}
+
+## 5. Embrace Lack of Knowledge
+
+{/* Build "obvious right ways" so people don't need to know the history. */}
+{/* Templates, generators, and golden paths */}
+
+## 6. Eliminate Systematic Complexity
+
+{/* Don't make something easier — make it unnecessary. */}
+{/* Google's Rosie: automated large-scale changes instead of manual coordination */}
+
+## Putting It Together
+
+{/* How these principles interact. Which to prioritize when they conflict. */}

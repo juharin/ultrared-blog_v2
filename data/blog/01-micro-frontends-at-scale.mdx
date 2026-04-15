@@ -1,0 +1,86 @@
+---
+title: "What I Learned Building Micro-Frontends for 100+ Developers"
+date: 2026-04-22
+description: "Real lessons from rolling out micro-frontend architecture at a Nordic telecom — what worked, what didn't, and what I'd do differently."
+tags:
+  - micro-frontends
+  - frontend-architecture
+  - engineering-at-scale
+  - lessons-learned
+draft: true
+---
+
+{/* 
+=====================================
+OBSIDIAN REFERENCE NOTES
+=====================================
+
+Primary sources:
+- Tech/Web/Micro-frontends.md
+  → Authentication handling patterns (host app vs. MFE responsibility)
+  → Caching strategies: Service Worker (web) vs HTTP lib (native)
+  → Client storage: IndexedDB (web), MongoDB Realm (native)
+  → EPG MFE caching: separate fetches vs host prepopulation tradeoffs
+  → Purchase flow auth with Elisa ID + JWT tokens
+  → Tech eval: Ionic Portals, MongoDB Realm, Compose Multiplatform, Flutter
+
+- Elisa/Elisa Design System work.md
+  → Design system governance and adoption challenges
+  → Zeroheight as unified platform decision
+  → Accessibility guidelines work
+
+- Elisa/Products/Design System.md
+  → Atlas Confluence, GitHub org references
+
+Secondary sources:
+- Tech/Web/Build scalable frontend apps.md
+  → Malte Ubl's 6 principles (monorepo, easy deletion, incremental migration)
+  → Google's Rosie tool for breaking down large changesets
+
+Angle: First-person narrative from leading MFE adoption at Elisa.
+Emphasize practical tradeoffs over theory. Include a "what I'd do differently" section.
+*/}
+
+## Introduction
+
+{/* Hook: The promise vs reality of micro-frontends */}
+
+## The Setup: Why We Went Micro
+
+{/* Context: 100+ developers, multiple teams, velocity problems */}
+
+## What Actually Worked
+
+### Authentication Patterns
+
+{/* Host app owns auth, MFEs receive tokens. JWT flow. */}
+
+### Caching Strategy
+
+{/* Service Worker for web, HTTP lib caching for native. Two-tier approach. */}
+
+### Incremental Adoption
+
+{/* Tie in Malte Ubl's "migrate incrementally" principle */}
+
+## What Didn't Work (At First)
+
+### The Governance Gap
+
+{/* Design system adoption, consistency across teams */}
+
+### Client Storage Fragmentation
+
+{/* IndexedDB vs MongoDB Realm vs simple localStorage — teams chose differently */}
+
+## What I'd Do Differently
+
+{/* 
+- Start with a shared design system BEFORE splitting into MFEs
+- Invest in developer tooling earlier (shared caching lib, auth wrapper)
+- Define clearer boundaries between host and MFE responsibilities
+*/}
+
+## Key Takeaways
+
+{/* 3-5 concrete, opinionated takeaways for engineering leaders considering MFEs */}

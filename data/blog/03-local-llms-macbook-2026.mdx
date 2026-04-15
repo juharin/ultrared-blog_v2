@@ -1,0 +1,97 @@
+---
+title: "Running LLMs Locally: What Actually Works on a MacBook in 2026"
+date: 2026-05-20
+description: "A practical guide to running local LLMs on Apple Silicon — which models, what performance to expect, and workflows that make it worth it."
+tags:
+  - ai
+  - local-llms
+  - apple-silicon
+  - developer-tools
+draft: true
+---
+
+{/* 
+=====================================
+OBSIDIAN REFERENCE NOTES
+=====================================
+
+Primary source:
+- Tech/AI/Local models on M1 Max 32Gb.md
+  → Sweet spot: 32B models (DeepSeek-R1-Distill-Qwen-32B, Qwen 3.5-32B)
+  → Performance: 10-15 tok/s with Q4_K_M / Q5_K_M quantization
+  → Speed demon: 14B models (Mistral 3, Llama 4 Scout) at 35-50 tok/s
+  → MoE analysis: full 109B weights required in RAM despite 17B active params
+  → Setup: LM Studio (GUI) vs Ollama (CLI)
+  → Advanced: local RAG with PDFs, Obsidian Smart Connections
+  → Content distillation, system assistant tasks
+  → Sports data analysis with local models
+  → DeepSeek-R1 reasoning approach
+  → Custom Modelfile for system assistants with extended context
+  → Obsidian Smart Connections + nomic-embed-text integration
+  → Polar SDK sports data workflow
+
+Secondary sources:
+- Tech/AI/AI Sports.md
+  → Sports data analysis use case for local models
+
+Angle: Practical, tested-on-my-machine guide. No "in theory" — only what
+actually runs well on 32GB M1 Max. Include real token/sec numbers.
+*/}
+
+## Introduction
+
+{/* Hook: "I've been running models locally for X months. Here's the honest assessment." */}
+
+## The Hardware Reality: M1 Max, 32GB
+
+{/* What unified memory means for LLMs, why it matters for model loading */}
+
+## The Sweet Spot: 32B Models
+
+### DeepSeek-R1-Distill-Qwen-32B
+
+{/* Performance numbers, quantization choices, when to use */}
+
+### Qwen 3.5-32B
+
+{/* Comparison, strengths vs DeepSeek */}
+
+## When You Need Speed: 14B Models
+
+{/* Mistral 3, Llama 4 Scout — 35-50 tok/s, good enough for many tasks */}
+
+## The MoE Trap
+
+{/* Why 109B MoE models don't magically fit — full weights still needed in RAM */}
+
+## Setup Guide
+
+### LM Studio (Visual)
+
+{/* Quick start, model management, chat interface */}
+
+### Ollama (CLI)
+
+{/* For developers, scriptable, custom Modelfiles */}
+
+## Workflows That Make It Worth It
+
+### Local RAG with Your Own Documents
+
+{/* PDF processing, Obsidian Smart Connections with nomic-embed-text */}
+
+### Content Distillation
+
+{/* Summarizing, extracting, reformatting — no API costs */}
+
+### A System Assistant That Knows Your Context
+
+{/* Custom Modelfile with extended context windows */}
+
+## What Doesn't Work (Yet)
+
+{/* Honest assessment of limitations — context length, speed vs cloud, coding quality */}
+
+## Verdict
+
+{/* When to use local vs when to just use Claude/GPT */}

@@ -1,0 +1,91 @@
+---
+title: "I'm Building an AI Training Coach Because Garmin Isn't Smart Enough"
+date: 2026-07-15
+description: "Why I'm building FitCore — an AI-powered training insight layer for endurance athletes who want more than basic watch metrics."
+tags:
+  - ai
+  - fitness-tech
+  - building-in-public
+  - fitcore
+draft: true
+---
+
+{/* 
+=====================================
+OBSIDIAN REFERENCE NOTES
+=====================================
+
+Primary source:
+- Tech/AI/AI Sports.md (715 lines — extensive)
+  → Training log insight layer — "Copilot" proposal
+  → Weekly insight layer for endurance/strength athletes
+  → First version scope: data import (Garmin/Strava/CSV), weekly summaries,
+    reflection prompts, red-flag deltas
+  → Monetization: private beta, small monthly fee, 20-50 users
+  → Wearables comparison: Amazfit Helio Strap vs Whoop 5.0
+  → Multi-sport setup: watch + bike computer + chest strap
+  → Strength training: Whoop muscular strain vs Helio rep-counting
+  → App aggregators: Bevel, Sonar Health for Garmin bridging
+  → Cost analysis: Garmin+Whoop ($717/3y) vs Garmin+Oura+Bevel ($709/3y)
+  → Developer rabbit hole: custom Whoop competitor with Helio/Polar Verity
+  → TRIMP model and HRV calculations
+  → Zepp Track vs Polar Track comparison
+  → Memory buffering with Zepp OS, EasyTSDB, TypedArrays
+  → Swift + RxSwift for Polar integration
+  → Sleep data integration for recovery/readiness
+
+Secondary sources:
+- Sports/Training methodology.md
+  → Periodization framework (4 yearly seasons)
+  → Session types and weekly programming
+  → The kind of training context AI should understand
+
+- Sports/Sports equipment and tech in use.md
+  → Current gear stack — the data sources FitCore will ingest
+
+Angle: Building in public. Why existing tools fall short, what FitCore
+will do differently, and the technical approach. First in a series.
+*/}
+
+## Introduction
+
+{/* Hook: "Garmin tells me my Body Battery is 47. What am I supposed to do with that?" */}
+
+## The Problem With Current Fitness Tech
+
+{/* Garmin, Whoop, etc. give data but not actionable insight */}
+{/* They don't understand periodization, training context, or your goals */}
+
+## What I Want: A Training Copilot
+
+{/* Weekly summaries that understand your training plan */}
+{/* Red-flag detection: overtraining signals, recovery gaps */}
+{/* Reflection prompts, not just charts */}
+
+## The FitCore Approach
+
+### Data In: Multiple Sources, One View
+
+{/* Garmin, Strava, CSV import. Aggregation challenge. */}
+
+### Intelligence: Beyond Simple Metrics
+
+{/* TRIMP model, HRV trends, load vs recovery balance */}
+{/* Why LLMs are good at synthesizing this kind of multi-signal data */}
+
+### Output: Weekly Insight, Not Another Dashboard
+
+{/* Text-based summaries, actionable recommendations */}
+
+## The Wearables Rabbit Hole
+
+{/* Helio Strap vs Whoop vs Polar Verity Sense — what I learned comparing them */}
+{/* Cost breakdown over 3 years */}
+
+## Technical Architecture (Early)
+
+{/* FIT file parsing (Go), LLM integration (Claude API), delivery format */}
+
+## What's Next
+
+{/* Private beta target, 20-50 users, iteration plan */}
